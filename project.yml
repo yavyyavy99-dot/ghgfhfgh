@@ -1,0 +1,25 @@
+name: GmailMacro
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  GmailMacro:
+    type: application
+    platform: iOS
+    sources:
+      - path: GmailMacro
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.gmailmacro
+        PRODUCT_NAME: GmailMacro
+        EXECUTABLE_NAME: GmailMacro
+        INFOPLIST_FILE: GmailMacro/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"

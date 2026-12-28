@@ -1,0 +1,35 @@
+workflows:
+  ios-gmail-macro-unsigned:
+    name: GMAIL MACRO - unsigned IPA for Sideloadly
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: |
+          set -e
+          pwd
+          ls -la
+          test -d GmailMacro
+          xcodegen generate --spec project.yml
+      - name: Build unsigned iOS app
+        script: |
+          set -e
+          xcodebuild -project GmailMacro.xcodeproj -scheme GmailMacro -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Verify executable and package IPA
+        script: |
+          set -e
+          APP_PATH="build/Build/Products/Release-iphoneos/GmailMacro.app"
+          test -d "$APP_PATH"
+          test -s "$APP_PATH/GmailMacro"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP_PATH/Info.plist" | grep -qx "GmailMacro"
+          mkdir -p ipa/Payload
+          cp -R "$APP_PATH" ipa/Payload/
+          cd ipa
+          /usr/bin/zip -qry ../GMAIL_MACRO_unsigned.ipa Payload
+    artifacts:
+      - GMAIL_MACRO_unsigned.ipa
+      - /tmp/xcodebuild_logs/*.log
